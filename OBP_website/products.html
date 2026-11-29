@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Shop computers, office machines, and business supplies from Optimum Business Products." />
+    <meta name="theme-color" content="#f7f6f1" />
+    <title>Shop Optimum · Office technology for the workday</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/OBP_website/styles.css" />
+    <script src="/OBP_website/script.js" defer></script>
+  </head>
+  <body class="storefront shop-app">
+    <div class="shop-announcement">Complimentary delivery on orders over ₱3,000 <span>·</span> Thoughtful tools for better workdays</div>
+    <header class="shop-header">
+      <div class="shop-header-inner">
+        <a class="shop-brand" href="/OBP_website/index.html" aria-label="Optimum home">
+          <span class="shop-brand-mark">O</span>
+          <span>optimum<small>BUSINESS PRODUCTS</small></span>
+        </a>
+        <button class="shop-mobile-toggle" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="shop-nav" id="shop-navigation" aria-label="Main navigation">
+          <a href="/OBP_website/index.html">Home</a>
+          <a href="#shop" class="shop-nav-active">Shop</a>
+          <a href="#category-filter">Categories</a>
+        </nav>
+        <div class="shop-header-actions">
+          <button class="shop-icon-button" id="notifications-button" aria-label="Notifications" aria-expanded="false" title="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="shop-notification-dot"></span>
+          </button>
+          <button class="shop-icon-button" id="account-button" aria-label="Your account" title="Your account">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          </button>
+          <button class="shop-icon-button" id="wishlist-button" aria-label="Wishlist" title="Wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg>
+            <span class="shop-count" id="wishlist-count">0</span>
+          </button>
+          <button class="shop-cart-button" id="cart-button" aria-label="Open shopping bag">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Zm4 0a3 3 0 0 1 6 0"/></svg>
+            <span>Bag</span><b id="cart-count">0</b>
+          </button>
+          <div class="shop-notification-menu" id="notifications-menu" hidden>
+            <div class="shop-popover-heading"><strong>Notifications</strong><span>Just for you</span></div>
+            <article><span class="shop-notification-icon">✦</span><div><strong>Welcome to Optimum</strong><p>Thoughtful tools for better workdays.</p><small>Today</small></div></article>
+            <article><span class="shop-notification-icon">↗</span><div><strong>Free delivery unlocked</strong><p>Orders over ₱3,000 ship on us.</p><small>Store update</small></div></article>
+            <button class="shop-restock-button" id="restock-alert-button">＋ Notify me about new arrivals</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="shop" class="shop-catalog">
+        <div class="shop-section-heading">
+          <div><span class="shop-kicker">PRODUCT CATALOG</span><h1>Shop all products.</h1></div>
+        </div>
+        <div class="shop-toolbar">
+          <label class="shop-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="product-search" type="search" placeholder="Search products..." aria-label="Search products" /><kbd>⌕</kbd></label>
+          <div class="shop-filters">
+            <label><span>Category</span><select id="category-filter"><option value="">All categories</option><option>Computers &amp; parts</option><option>Printers &amp; machines</option><option>Business essentials</option></select></label>
+            <label><span>Price up to <b id="price-label">₱50,000</b></span><input id="price-filter" type="range" min="500" max="50000" step="500" value="50000" /></label>
+            <label><span>Sort by</span><select id="sort-filter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option><option value="newest">New arrivals</option></select></label>
+          </div>
+          <button id="clear-filters" class="shop-clear-button" type="button">Reset</button>
+        </div>
+        <div class="shop-catalog-meta"><p id="product-results" role="status" aria-live="polite"></p><div class="shop-active-filter" id="active-filter"></div></div>
+        <div id="product-grid" class="shop-product-grid"></div>
+        <div id="product-empty" class="shop-empty-state" hidden><span>⌕</span><h3>No pieces found just yet.</h3><p>Try a different search or reset your filters.</p><button class="shop-outline-button" id="empty-reset">Reset filters</button></div>
+      </section>
+
+    </main>
+
+    <div class="shop-overlay" id="shop-overlay" hidden></div>
+    <aside class="shop-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+      <div class="shop-drawer-head"><div><span class="shop-kicker">YOUR LITTLE LINEUP</span><h2>Your bag <small id="drawer-count"></small></h2></div><button class="shop-close-button" data-close-drawer aria-label="Close bag">×</button></div>
+      <div class="shop-drawer-content" id="cart-content"></div>
+      <div class="shop-drawer-foot" id="cart-footer"></div>
+    </aside>
+    <aside class="shop-drawer" id="wishlist-drawer" aria-label="Wishlist" aria-hidden="true">
+      <div class="shop-drawer-head"><div><span class="shop-kicker">SAVED FOR A GOOD DAY</span><h2>Your wishlist <small id="wishlist-drawer-count"></small></h2></div><button class="shop-close-button" data-close-drawer aria-label="Close wishlist">×</button></div>
+      <div class="shop-drawer-content" id="wishlist-content"></div>
+    </aside>
+    <div class="shop-toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="shop-dialog shop-product-dialog" id="product-dialog" aria-label="Product details">
+      <button class="shop-close-button shop-dialog-close" data-close-dialog aria-label="Close product details">×</button><div id="product-detail-content"></div>
+    </dialog>
+    <dialog class="shop-dialog" id="account-dialog" aria-label="Customer account"><button class="shop-close-button shop-dialog-close" data-close-dialog aria-label="Close account">×</button><div id="account-content"></div></dialog>
+    <dialog class="shop-dialog shop-checkout-dialog" id="checkout-dialog" aria-label="Checkout"><button class="shop-close-button shop-dialog-close" data-close-dialog aria-label="Close checkout">×</button><div id="checkout-content"></div></dialog>
+    <dialog class="shop-dialog shop-small-dialog" id="return-dialog" aria-label="Return request"><button class="shop-close-button shop-dialog-close" data-close-dialog aria-label="Close return request">×</button><div id="return-content"></div></dialog>
+    <dialog class="shop-dialog shop-small-dialog" id="invoice-dialog" aria-label="Invoice preview"><button class="shop-close-button shop-dialog-close" data-close-dialog aria-label="Close invoice preview">×</button><div id="invoice-content"></div></dialog>
+  </body>
+</html>
