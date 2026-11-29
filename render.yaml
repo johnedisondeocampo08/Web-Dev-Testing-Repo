@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: optimum-business-products
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./OBP_website
